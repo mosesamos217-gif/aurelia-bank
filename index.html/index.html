@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurelia International Bank</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#17243a}
+header{background:#101d32;color:white;padding:25px 20px}
+.logo{color:#e3c783;font-size:25px;font-weight:bold;letter-spacing:3px}
+header p{color:#c6cbd4;font-size:12px}
+nav{display:flex;justify-content:space-between;padding:16px 20px;background:#172943;color:white}
+nav a{color:white;text-decoration:none;font-size:13px}
+main{padding:25px 18px;max-width:650px;margin:auto}
+.welcome{margin:15px 0 25px}
+.card{background:#142943;color:white;padding:25px;border-radius:16px;margin-bottom:20px}
+.card small{color:#d7c58f}
+.balance{font-size:34px;font-weight:bold;margin:15px 0}
+.actions{display:flex;gap:10px;margin-top:22px}
+button{border:0;border-radius:8px;padding:13px;background:#d8bd7c;color:#17243a;font-weight:bold;cursor:pointer}
+.actions button{flex:1}
+.panel{background:white;padding:20px;border-radius:13px;margin:18px 0;box-shadow:0 3px 15px #00000008}
+.panel h3{margin-top:0}
+.transaction{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:14px 0;font-size:14px}
+input{width:100%;padding:13px;margin:9px 0 15px;border:1px solid #ddd;border-radius:7px}
+footer{text-align:center;background:#101d32;color:white;padding:25px;font-size:12px}
+.demo{background:#fff2d6;color:#75500a;padding:12px;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<div class="demo">WELCOME TO AURELIA INTERNATIONAL BANK</div>
+<header>
+<div class="logo">AURELIA</div>
+<p>INTERNATIONAL BANK</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#account">My Account</a>
+<a href="#services">Services</a>
+</nav>
+<main id="home">
+<div class="welcome">
+<h2>Welcome to Aurelia</h2>
+<p>Experience premium international banking.</p>
+</div>
+<div class="card" id="account">
+<small>ACCOUNT BALANCE</small>
+<div class="balance" id="balance">$25,000.00</div>
+<small>Account: 6788000123</small>
+<div class="actions">
+<button onclick="alert('Deposit only.')">Deposit</button>
+<button onclick="document.getElementById('transfer').scrollIntoView()">Transfer</button>
+</div>
+</div>
+<div class="panel" id="services">
+<h3>Our Banking Services</h3>
+<p>🌍 International Banking</p>
+<p>💳 Digital Account Management</p>
+<p>🔒 Secure Banking Experience</p>
+<p>📊 Transaction Monitoring</p>
+</div>
+<div class="panel" id="transfer">
+<h3>Money Transfer</h3>
+<label>Recipient name</label>
+<input id="recipient" placeholder="Enter recipient name">
+<label>Amount (USD)</label>
+<input id="amount" type="number" placeholder="Enter amount">
+<button onclick="transfer()">Make Transfer Now</button>
+<p id="message"></p>
+</div>
+<div class="panel">
+<h3>Recent Transactions</h3>
+<div id="history">
+<div class="transaction"><span>Deposit</span><b>+$25,000</b></div>
+</div>
+</div>
+</main>
+<footer>
+AURELIA INTERNATIONAL BANK<br><br>
+Banking Without Boundaries<br>
+© 2026 Aurelia.
+</footer>
+<script>
+let balance=25000;
+function transfer(){
+let name=document.getElementById('recipient').value.trim();
+let amount=Number(document.getElementById('amount').value);
+let message=document.getElementById('message');
+if(!name||!Number.isFinite(amount)||amount<=0){
+message.textContent="Enter a recipient and a valid amount.";
+return;
+}
+if(amount>balance){
+message.textContent="Insufficient demo balance.";
+return;
+}
+balance-=amount;
+document.getElementById('balance').textContent='$'+balance.toLocaleString('en-US',{minimumFractionDigits:2});
+let row=document.createElement('div');
+row.className='transaction';
+let person=document.createElement('span');
+person.textContent='Transfer to '+name;
+let value=document.createElement('b');
+value.textContent='-$'+amount.toLocaleString('en-US');
+row.append(person,value);
+document.getElementById('history').prepend(row);
+message.textContent="Transfer successful.;
+document.getElementById('recipient').value='';
+document.getElementById('amount').value='';
+}
+</script>
+</body>
+</html>
